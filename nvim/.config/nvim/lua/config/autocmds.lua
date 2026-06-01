@@ -68,20 +68,15 @@ vim.api.nvim_create_autocmd("LspAttach", {
 	end,
 })
 
+-- Treesitter highlighting (main branch: per-buffer via FileType)
+local ts_parsers = require("config.ts_parsers")
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = ts_parsers,
+	callback = function()
+		pcall(vim.treesitter.start)
+	end,
+})
+
 vim.api.nvim_create_user_command("TSInstallAll", function()
-	require("nvim-treesitter").install({
-		"lua",
-		"vim",
-		"vimdoc",
-		"typescript",
-		"javascript",
-		"tsx",
-		"html",
-		"css",
-		"ruby",
-		"json",
-		"yaml",
-		"markdown",
-		"c_sharp",
-	})
+	require("nvim-treesitter").install(require("config.ts_parsers"))
 end, {})

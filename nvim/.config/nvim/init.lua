@@ -1,23 +1,6 @@
 vim.g.mapleader = " "
 vim.g.maplocalleader = "\\"
 
--- Bootstrap lazy.nvim
-local lazypath = vim.fn.stdpath("data") .. "/lazy/lazy.nvim"
-if not (vim.uv or vim.loop).fs_stat(lazypath) then
-	local lazyrepo = "https://github.com/folke/lazy.nvim.git"
-	local out = vim.fn.system({ "git", "clone", "--filter=blob:none", "--branch=stable", lazyrepo, lazypath })
-	if vim.v.shell_error ~= 0 then
-		vim.api.nvim_echo({
-			{ "Failed to clone lazy.nvim:\n", "ErrorMsg" },
-			{ out, "Warn" },
-			{ "\nPress any key to continue..." },
-		}, true, {})
-		vim.fn.getchar()
-		os.exit(1)
-	end
-end
-vim.opt.rtp:prepend(lazypath)
-
 require("config.options")
 
 if vim.g.vscode then
@@ -25,6 +8,23 @@ if vim.g.vscode then
 end
 
 require("config.keymaps")
+
+-- Plugins via vim.pack (built-in)
+local pack = require("config.pack")
+pack.register_build_hooks()
+vim.pack.add(pack.specs)
+
 require("config.autocmds")
 
-require("lazy").setup("plugins")
+-- Configure each plugin (order: theme early, then the rest)
+require("plugins.colorscheme").setup()
+require("plugins.treesitter").setup()
+require("plugins.lsp").setup()
+require("plugins.completion").setup()
+require("plugins.picker").setup()
+require("plugins.formatting").setup()
+require("plugins.editor").setup()
+require("plugins.snacks").setup()
+require("plugins.git").setup()
+require("plugins.dap").setup()
+require("plugins.testing").setup()
