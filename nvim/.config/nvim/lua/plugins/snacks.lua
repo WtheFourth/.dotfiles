@@ -35,6 +35,12 @@ function M.setup()
 					{ icon = " ", key = "q", desc = "Quit", action = ":qa" },
 				},
 			},
+			-- Explicit sections omit the default "startup" stats section, which
+			-- requires lazy.nvim (require("lazy.stats")). We use vim.pack instead.
+			sections = {
+				{ section = "header" },
+				{ section = "keys", gap = 1, padding = 1 },
+			},
 		},
 		lazygit = { enabled = true },
 		notifier = { enabled = true },
