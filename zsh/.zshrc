@@ -45,6 +45,9 @@ fi
 if (( $+commands[fdfind] )); then
   alias fd='fdfind'
 fi
+if (( $+commands[lazygit] )); then
+  alias lz='lazygit'
+fi
 nvm() {
   if [[ "$1" == "use" ]]; then
     fnm use "${@:2}"
