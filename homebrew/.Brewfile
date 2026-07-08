@@ -45,6 +45,7 @@ if OS.mac?
   brew 'mkcert'
 end
 brew 'mongosh'
+brew 'libpq'
 
 # Mobile
 if OS.mac?
@@ -61,6 +62,7 @@ brew 'beads'
 brew 'gnupg'
 brew 'redis', restart_service: :changed
 brew 'openssl@3' if OS.linux?
+brew 'rtk' if OS.mac?
 
 # Fonts
 cask 'font-jetbrains-mono-nerd-font'
