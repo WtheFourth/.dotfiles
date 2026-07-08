@@ -1,0 +1,15 @@
+return {
+	"lua",
+	"vim",
+	"vimdoc",
+	"typescript",
+	"javascript",
+	"tsx",
+	"html",
+	"css",
+	"ruby",
+	"json",
+	"yaml",
+	"markdown",
+	"c_sharp",
+}

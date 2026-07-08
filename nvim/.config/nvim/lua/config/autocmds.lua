@@ -61,38 +61,19 @@ vim.api.nvim_create_autocmd("LspAttach", {
 		vim.keymap.set("n", "<leader>cn", vim.lsp.buf.rename, vim.tbl_extend("force", opts, { desc = "Rename symbol" }))
 		vim.keymap.set("n", "<leader>ci", vim.lsp.buf.implementation, vim.tbl_extend("force", opts, { desc = "Go to implementation" }))
 		vim.keymap.set("n", "<leader>ct", vim.lsp.buf.type_definition, vim.tbl_extend("force", opts, { desc = "Go to type definition" }))
-		vim.keymap.set("n", "gd", vim.lsp.buf.definition, vim.tbl_extend("force", opts, { desc = "Go to definition" }))
-		vim.keymap.set("n", "gr", vim.lsp.buf.references, vim.tbl_extend("force", opts, { desc = "References" }))
-		vim.keymap.set("n", "gi", vim.lsp.buf.implementation, vim.tbl_extend("force", opts, { desc = "Go to implementation" }))
 		vim.keymap.set("n", "K", vim.lsp.buf.hover, opts)
 	end,
 })
 
-vim.api.nvim_create_autocmd("DiagnosticChanged", {
+-- Treesitter highlighting (main branch: per-buffer via FileType)
+local ts_parsers = require("config.ts_parsers")
+vim.api.nvim_create_autocmd("FileType", {
+	pattern = ts_parsers,
 	callback = function()
-		local diagnostics = vim.diagnostic.get(nil, { severity = vim.diagnostic.severity.ERROR })
-		if #diagnostics > 0 then
-			require("trouble").open({ mode = "preview_right", focus = false })
-		else
-			require("trouble").close()
-		end
+		pcall(vim.treesitter.start)
 	end,
 })
 
 vim.api.nvim_create_user_command("TSInstallAll", function()
-	require("nvim-treesitter").install({
-		"lua",
-		"vim",
-		"vimdoc",
-		"typescript",
-		"javascript",
-		"tsx",
-		"html",
-		"css",
-		"ruby",
-		"json",
-		"yaml",
-		"markdown",
-		"c_sharp",
-	})
+	require("nvim-treesitter").install(require("config.ts_parsers"))
 end, {})

@@ -1,31 +1,27 @@
-return {
-	{
-		"nvim-treesitter/nvim-treesitter",
-		lazy = false,
-		build = ":TSUpdate",
-	},
-	{
-		"nvim-treesitter/nvim-treesitter-textobjects",
-		branch = "main",
-		config = function()
-			vim.keymap.set({ "x", "o" }, "af", function()
-				require("nvim-treesitter-textobjects.select").select_textobject("@function.outer", "textobjects")
-			end, { desc = "around function" })
-			vim.keymap.set({ "x", "o" }, "if", function()
-				require("nvim-treesitter-textobjects.select").select_textobject("@function.inner", "textobjects")
-			end, { desc = "inner function" })
-			vim.keymap.set({ "x", "o" }, "ac", function()
-				require("nvim-treesitter-textobjects.select").select_textobject("@class.outer", "textobjects")
-			end, { desc = "around class" })
-			vim.keymap.set({ "x", "o" }, "ic", function()
-				require("nvim-treesitter-textobjects.select").select_textobject("@class.inner", "textobjects")
-			end, { desc = "inner class" })
-			vim.keymap.set({ "x", "o" }, "ap", function()
-				require("nvim-treesitter-textobjects.select").select_textobject("@parameter.outer", "textobjects")
-			end, { desc = "around parameter" })
-			vim.keymap.set({ "x", "o" }, "ip", function()
-				require("nvim-treesitter-textobjects.select").select_textobject("@parameter.inner", "textobjects")
-			end, { desc = "inner parameter" })
-		end,
-	},
-}
+local M = {}
+
+function M.setup()
+	require("nvim-treesitter").setup()
+	-- Parsers install via the PackChanged hook; install synchronously on first run
+	-- if none are present yet.
+	if #vim.fn.glob(vim.fn.stdpath("data") .. "/site/parser/*", true, true) == 0 then
+		pcall(function()
+			require("nvim-treesitter").install(require("config.ts_parsers"))
+		end)
+	end
+
+	local sel = require("nvim-treesitter-textobjects.select")
+	local map = function(lhs, obj, desc)
+		vim.keymap.set({ "x", "o" }, lhs, function()
+			sel.select_textobject(obj, "textobjects")
+		end, { desc = desc })
+	end
+	map("af", "@function.outer", "around function")
+	map("if", "@function.inner", "inner function")
+	map("ac", "@class.outer", "around class")
+	map("ic", "@class.inner", "inner class")
+	map("ap", "@parameter.outer", "around parameter")
+	map("ip", "@parameter.inner", "inner parameter")
+end
+
+return M
