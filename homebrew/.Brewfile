@@ -57,6 +57,7 @@ if OS.mac?
   cask 'kitty'
   cask 'rancher'
   cask 'spotify'
+  cask 'firefox@developer-edition'
 end
 
 # VS Code
