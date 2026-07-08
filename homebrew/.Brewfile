@@ -1,10 +1,4 @@
 # Taps
-if OS.mac?
-  tap 'auth0/auth0-cli'
-  tap 'hashicorp/tap'
-  tap 'wix/brew'
-  tap 'xcodesorg/made'
-end
 tap 'jesseduffield/lazygit'
 
 # Shell
@@ -38,21 +32,11 @@ brew 'pyenv'
 # DevOps / cloud
 if OS.mac?
   brew 'awscli'
-  brew 'tfenv'
-  brew 'tflint'
-  brew 'auth0/auth0-cli/auth0'
   brew 'act'
   brew 'mkcert'
 end
 brew 'mongosh'
 brew 'libpq'
-
-# Mobile
-if OS.mac?
-  brew 'watchman'
-  brew 'wix/brew/applesimutils'
-  brew 'xcodesorg/made/xcodes'
-end
 
 # Other tools
 brew 'bob'
@@ -71,8 +55,6 @@ cask 'font-jetbrains-mono-nerd-font'
 if OS.mac?
   cask 'claude'
   cask 'kitty'
-  cask 'firefox@developer-edition'
-  cask 'microsoft-edge'
   cask 'rancher'
   cask 'spotify'
 end
