@@ -1,3 +1,19 @@
+profile_file = File.expand_path("~/.config/brew/profile")
+
+profile =
+  if ENV["DOTFILES_PROFILE"]
+    ENV["DOTFILES_PROFILE"]
+  elsif File.exists?(profile_file)
+    File.read(profile_file).strip
+  else
+    "personal"
+  end
+
+work = profile == "work"
+personal = profile == "personal"
+mac = OS.mac?
+linux = OS.linux?
+
 # Taps
 tap 'jesseduffield/lazygit'
 
@@ -13,7 +29,7 @@ brew 'ripgrep'
 brew 'stow'
 brew 'tmux'
 brew 'wget'
-brew 'coreutils' if OS.mac?
+brew 'coreutils' if mac && work
 brew 'eza'
 brew 'glow'
 
@@ -21,66 +37,72 @@ brew 'glow'
 brew 'git'
 brew 'gh'
 brew 'lazygit'
-brew 'pre-commit' if OS.mac?
+brew 'pre-commit' if mac && work
 
 # Languages & version managers
 brew 'fnm'
 brew 'rbenv'
-brew 'python@3.12'
-brew 'pyenv'
+if work
+  brew 'python@3.12'
+  brew 'pyenv'
+end
 
 # DevOps / cloud
-if OS.mac?
+if personal
+  brew 'supabase'
+end
+if work
   brew 'awscli'
   brew 'act'
   brew 'mkcert'
+  brew 'mongosh'
+  brew 'libpq'
 end
-brew 'mongosh'
-brew 'libpq'
 
 # Other tools
 brew 'bob'
 brew 'tree-sitter-cli'
-brew 'yq'
-brew 'beads'
-brew 'gnupg'
 brew 'redis', restart_service: :changed
-brew 'openssl@3' if OS.linux?
-brew 'rtk' if OS.mac?
+brew 'openssl@3' if linux
+if work
+  brew 'yq'
+  brew 'beads'
+  brew 'gnupg'
+  brew 'rtk'
+end
 
 # Fonts
 cask 'font-jetbrains-mono-nerd-font'
 
 # Apps
-if OS.mac?
-  cask 'claude'
+if linux
+  brew 'docker-engine'
+end
+if mac
   cask 'kitty'
   cask 'rancher'
-  cask 'spotify'
-  cask 'firefox@developer-edition'
+  if personal
+    cask 'firefox@developer-edition'
+    cask 'chatgpt'
+    cask 'spotify'
+  end
+end
+if work
+  cask 'claude'
 end
 
 # VS Code
-if OS.mac?
+if mac
   cask 'visual-studio-code'
-  vscode 'anthropic.claude-code'
   vscode 'astro-build.houston'
   vscode 'catppuccin.catppuccin-vsc'
   vscode 'catppuccin.catppuccin-vsc-icons'
   vscode 'clinyong.vscode-css-modules'
   vscode 'dbaeumer.vscode-eslint'
-  vscode 'eamodio.gitlens'
   vscode 'enkia.tokyo-night'
   vscode 'esbenp.prettier-vscode'
-  vscode 'formulahendry.dotnet-test-explorer'
   vscode 'george-alisson.html-preview-vscode'
-  vscode 'github.copilot-chat'
-  vscode 'hashicorp.terraform'
   vscode 'humao.rest-client'
-  vscode 'mongodb.mongodb-vscode'
-  vscode 'ms-dotnettools.csdevkit'
-  vscode 'ms-dotnettools.csharp'
-  vscode 'ms-dotnettools.vscode-dotnet-runtime'
   vscode 'ms-vscode.live-server'
   vscode 'ms-vscode.vscode-speech'
   vscode 'ms-vscode.vscode-typescript-next'
@@ -90,4 +112,14 @@ if OS.mac?
   vscode 'usernamehw.errorlens'
   vscode 'vitest.explorer'
   vscode 'vscode-icons-team.vscode-icons'
+  if work
+    vscode 'anthropic.claude-code'
+    vscode 'eamodio.gitlens'
+    vscode 'formulahendry.dotnet-test-explorer'
+    vscode 'hashicorp.terraform'
+    vscode 'mongodb.mongodb-vscode'
+    vscode 'ms-dotnettools.csdevkit'
+    vscode 'ms-dotnettools.csharp'
+    vscode 'ms-dotnettools.vscode-dotnet-runtime'
+  end
 end
