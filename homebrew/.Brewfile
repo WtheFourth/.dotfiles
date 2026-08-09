@@ -3,7 +3,7 @@ profile_file = File.expand_path("~/.config/brew/profile")
 profile =
   if ENV["DOTFILES_PROFILE"]
     ENV["DOTFILES_PROFILE"]
-  elsif File.exists?(profile_file)
+  elsif File.exist?(profile_file)
     File.read(profile_file).strip
   else
     "personal"
