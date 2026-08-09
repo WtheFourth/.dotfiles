@@ -12,4 +12,5 @@ return {
 	"yaml",
 	"markdown",
 	"c_sharp",
+	"svelte",
 }
