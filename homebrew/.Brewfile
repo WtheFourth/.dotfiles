@@ -1,16 +1,16 @@
-profile_file = File.expand_path("~/.config/brew/profile")
+profile_file = File.expand_path('~/.config/brew/profile')
 
 profile =
-  if ENV["DOTFILES_PROFILE"]
-    ENV["DOTFILES_PROFILE"]
+  if ENV['DOTFILES_PROFILE']
+    ENV['DOTFILES_PROFILE']
   elsif File.exist?(profile_file)
     File.read(profile_file).strip
   else
-    "personal"
+    'personal'
   end
 
-work = profile == "work"
-personal = profile == "personal"
+work = profile == 'work'
+personal = profile == 'personal'
 mac = OS.mac?
 linux = OS.linux?
 
@@ -48,9 +48,7 @@ if work
 end
 
 # DevOps / cloud
-if personal
-  brew 'supabase'
-end
+brew 'supabase' if personal
 if work
   brew 'awscli'
   brew 'act'
@@ -64,8 +62,8 @@ brew 'bob'
 brew 'tree-sitter-cli'
 brew 'redis', restart_service: :changed
 brew 'openssl@3' if linux
+brew 'yq'
 if work
-  brew 'yq'
   brew 'beads'
   brew 'gnupg'
   brew 'rtk'
@@ -75,9 +73,7 @@ end
 cask 'font-jetbrains-mono-nerd-font'
 
 # Apps
-if linux
-  brew 'docker-engine'
-end
+brew 'docker-engine' if linux
 if mac
   cask 'kitty'
   cask 'rancher'
@@ -89,6 +85,7 @@ if mac
 end
 if work
   cask 'claude'
+  cask 'microsoft-edge'
 end
 
 # VS Code
