@@ -175,4 +175,5 @@ export PATH="$HOME/.hudl/claude-telemetry/bin:$PATH"
 export PATH="/Users/walter.kennedy/.rd/bin:$PATH"
 ### MANAGED BY RANCHER DESKTOP END (DO NOT EDIT)
 export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
-export DOTNET_ROOT="/opt/homebrew/Cellar/dotnet/10.0.301/libexec"
+export DOTNET_ROOT="$HOME/.dotnet"
+export PATH="$DOTNET_ROOT:$DOTNET_ROOT/tools:$PATH"
