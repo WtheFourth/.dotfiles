@@ -28,7 +28,7 @@ zstyle ':fzf-tab:*' popup-min-size 60 20
 
 # Plugins
 # Tmux
-if command -v tmux &> /dev/null && [[ -z "$TMUX" ]]; then
+if [[ "$TERM_PROGRAM" != "rex" && -z "$REX_SESSION" ]] && command -v tmux &> /dev/null && [[ -z "$TMUX" ]]; then
   tmux attach-session -t main || tmux new-session -s main
 fi
 
@@ -175,5 +175,9 @@ export PATH="$HOME/.hudl/claude-telemetry/bin:$PATH"
 export PATH="/Users/walter.kennedy/.rd/bin:$PATH"
 ### MANAGED BY RANCHER DESKTOP END (DO NOT EDIT)
 export PATH="/opt/homebrew/opt/libpq/bin:$PATH"
+export PATH="/opt/homebrew/opt/mysql-client/bin:$PATH"
 export DOTNET_ROOT="$HOME/.dotnet"
 export PATH="$DOTNET_ROOT:$DOTNET_ROOT/tools:$PATH"
+
+# opencode
+export PATH=/Users/walter.kennedy/.opencode/bin:$PATH

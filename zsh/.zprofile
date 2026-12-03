@@ -5,4 +5,5 @@ elif [[ -x /home/linuxbrew/.linuxbrew/bin/brew ]]; then
   eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
 fi
 # Add .NET Core SDK tools
-export PATH="$PATH:/Users/walter.kennedy/.dotnet/tools"
+export DOTNET_ROOT="$HOME/.dotnet"
+export PATH="$HOME/.dotnet:$PATH:/Users/walter.kennedy/.dotnet/tools"

@@ -40,6 +40,7 @@ bob use nightly
 | `homebrew` | Global Brewfile (`~/.Brewfile`)             |
 | `nvim`     | Neovim config                               |
 | `starship` | Starship prompt                             |
+| `rex`      | Rex terminal keybinds (mirror tmux)         |
 | `tmux`     | tmux (vim-style bindings)                   |
 | `lazygit`  | Lazygit                                     |
 | `zsh`      | Zsh config, sheldon plugins, `dev` function |

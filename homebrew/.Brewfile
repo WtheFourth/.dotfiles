@@ -55,6 +55,7 @@ if work
   brew 'mkcert'
   brew 'mongosh'
   brew 'libpq'
+  brew 'mysql-client'
 end
 
 # Other tools
@@ -77,16 +78,14 @@ brew 'docker-engine' if linux
 if mac
   cask 'kitty'
   cask 'rancher'
+  cask 'audacity'
+  cask 'firefox@developer-edition'
   if personal
-    cask 'firefox@developer-edition'
     cask 'chatgpt'
     cask 'spotify'
   end
 end
-if work
-  cask 'claude'
-  cask 'microsoft-edge'
-end
+cask 'claude' if work
 
 # VS Code
 if mac
